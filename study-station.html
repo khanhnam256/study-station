@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Station – The Knowledge Array</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green: #58CC02;
+  --green-dark: #46A302;
+  --green-light: #D7FFB8;
+  --blue: #1CB0F6;
+  --blue-dark: #0A91D0;
+  --yellow: #FFC800;
+  --yellow-dark: #E0AC00;
+  --red: #FF4B4B;
+  --purple: #CE82FF;
+  --orange: #FF9600;
+  --navy: #1B3A6B;
+  --brand-navy: #1B3A6B;
+  --text: #3C3C3C;
+  --text-light: #777;
+  --border: #E5E5E5;
+  --white: #FFFFFF;
+  --off-white: #F7F7F7;
+  --shadow: 0 4px 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  overflow-x: hidden;
+  background: #fff;
+}
+
+/* ============ NAVBAR ============ */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: #fff;
+  border-bottom: 2px solid var(--border);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.nav-logo-img {
+  width: 42px;
+  height: 42px;
+}
+
+.nav-logo-text {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1B3A6B;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.nav-btn {
+  padding: 11px 22px;
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.1s, filter 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.nav-btn:active { transform: translateY(2px); }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--blue);
+}
+.btn-outline:hover { border-color: var(--blue); background: #f0f9ff; }
+
+.btn-green {
+  background: var(--green);
+  color: #fff;
+  box-shadow: var(--shadow) var(--green-dark);
+}
+.btn-green:hover { filter: brightness(1.05); }
+.btn-green:active { box-shadow: none; transform: translateY(4px); }
+
+.btn-blue {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: var(--shadow) var(--blue-dark);
+}
+.btn-blue:hover { filter: brightness(1.05); }
+.btn-blue:active { box-shadow: none; transform: translateY(4px); }
+
+/* ============ HERO ============ */
+.hero {
+  margin-top: 64px;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-left {
+  flex: 1;
+  animation: slideInLeft 0.6s ease both;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-right {
+  flex-shrink: 0;
+  width: 360px;
+  animation: slideInRight 0.6s ease 0.1s both;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #3C3C3C;
+  margin-bottom: 28px;
+}
+
+.hero-title span { color: var(--green); }
+
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 380px;
+}
+
+.hero-cta-main {
+  padding: 16px 28px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+  transition: filter 0.15s, transform 0.1s;
+}
+.hero-cta-main:active { transform: translateY(4px); }
+
+.btn-get-started {
+  background: var(--green);
+  color: #fff;
+  box-shadow: var(--shadow) var(--green-dark);
+}
+.btn-get-started:hover { filter: brightness(1.05); }
+.btn-get-started:active { box-shadow: none; }
+
+.btn-i-already-have {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: var(--shadow) #b0b0b0;
+  border: 2px solid var(--border) !important;
+}
+.btn-i-already-have:hover { background: #f5f5f5; }
+.btn-i-already-have:active { box-shadow: none; }
+
+/* Duo owl SVG */
+.duo-owl {
+  width: 100%;
+  max-width: 360px;
+  animation: owlFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 20px 30px rgba(88,204,2,0.25));
+}
+
+@keyframes owlFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* ============ LANGUAGES STRIP ============ */
+.lang-strip {
+  background: var(--off-white);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 20px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.lang-strip::before, .lang-strip::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 80px;
+  z-index: 2;
+}
+.lang-strip::before { left: 0; background: linear-gradient(to right, var(--off-white), transparent); }
+.lang-strip::after { right: 0; background: linear-gradient(to left, var(--off-white), transparent); }
+
+.lang-track {
+  display: flex;
+  gap: 20px;
+  animation: scroll-x 22s linear infinite;
+  width: max-content;
+}
+
+@keyframes scroll-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.lang-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.lang-pill:hover { border-color: var(--green); transform: scale(1.04); }
+
+.lang-flag {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ============ FEATURES SECTIONS ============ */
+.features { background: #fff; }
+
+.feature-row {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+.feature-row.reverse { flex-direction: row-reverse; }
+
+.feature-text { flex: 1; }
+.feature-tag {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--green);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.feature-tag::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.feature-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #3C3C3C;
+  margin-bottom: 16px;
+}
+.feature-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.feature-visual {
+  flex-shrink: 0;
+  width: 380px;
+}
+
+/* STREAK card */
+.streak-card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  animation: cardFloat 3.5s ease-in-out infinite;
+}
+@keyframes cardFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.streak-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.streak-fire {
+  font-size: 48px;
+  filter: drop-shadow(0 4px 8px rgba(255,150,0,0.4));
+  animation: fireFlicker 0.8s ease-in-out infinite alternate;
+}
+@keyframes fireFlicker {
+  from { transform: scale(1) rotate(-3deg); }
+  to { transform: scale(1.08) rotate(3deg); }
+}
+.streak-info h3 { font-size: 28px; font-weight: 900; }
+.streak-info p { font-size: 14px; color: var(--text-light); font-weight: 700; }
+
+.streak-days {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+.streak-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+.streak-day-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--off-white);
+  transition: all 0.3s;
+}
+.streak-day.done .streak-day-icon {
+  background: var(--orange);
+  border-color: #e07000;
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.streak-day-label { font-size: 11px; font-weight: 700; color: var(--text-light); }
+
+/* HEARTS / LIVES card */
+.lives-card {
+  background: linear-gradient(135deg, #fff5f5, #fff);
+  border: 2px solid #ffdddd;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(255,75,75,0.1);
+  animation: cardFloat2 4s ease-in-out infinite;
+}
+@keyframes cardFloat2 {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(-0.5deg); }
+  66% { transform: translateY(-12px) rotate(0.5deg); }
+}
+.lives-title { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+.lives-sub { font-size: 13px; color: var(--text-light); font-weight: 700; margin-bottom: 20px; }
+.hearts-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.heart {
+  font-size: 32px;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(255,75,75,0.4));
+}
+.heart:nth-child(1) { animation-delay: 0s; }
+.heart:nth-child(2) { animation-delay: 0.15s; }
+.heart:nth-child(3) { animation-delay: 0.3s; }
+.heart:nth-child(4) { animation-delay: 0.45s; }
+.heart:nth-child(5) { animation-delay: 0.6s; }
+@keyframes heartBeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.heart.empty { filter: none; opacity: 0.25; animation: none; }
+.lives-progress {
+  height: 12px;
+  background: #ffe0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lives-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 10px;
+  width: 60%;
+  animation: fillUp 2s ease forwards;
+}
+@keyframes fillUp { from { width: 0; } to { width: 60%; } }
+
+/* XP / LEADERBOARD card */
+.xp-card {
+  background: linear-gradient(135deg, #f3f0ff, #fff);
+  border: 2px solid #d8ccff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 8px 30px rgba(206,130,255,0.15);
+  animation: cardFloat3 3.8s ease-in-out infinite;
+}
+@keyframes cardFloat3 {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.xp-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.xp-trophy { font-size: 44px; }
+.xp-info h3 { font-size: 20px; font-weight: 900; }
+.xp-info p { font-size: 13px; color: var(--text-light); font-weight: 700; }
+.xp-leaderboard { display: flex; flex-direction: column; gap: 10px; }
+.xp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.xp-row:hover { background: #f0ebff; }
+.xp-row.you { background: #ece6ff; border: 2px solid #c4a7ff; }
+.xp-rank { font-size: 16px; font-weight: 900; width: 28px; text-align: center; }
+.xp-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  border: 3px solid rgba(255,255,255,0.8);
+}
+.xp-name { flex: 1; font-size: 14px; font-weight: 800; }
+.xp-score { font-size: 14px; font-weight: 900; color: var(--purple); }
+
+/* ============ STATS SECTION ============ */
+.stats-section {
+  background: var(--green);
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 30px,
+    rgba(255,255,255,0.04) 30px,
+    rgba(255,255,255,0.04) 60px
+  );
+}
+.stats-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.stats-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 50px;
+  line-height: 1.2;
+}
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+.stat-item { color: #fff; }
+.stat-number {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  display: block;
+  line-height: 1;
+  margin-bottom: 8px;
+  text-shadow: 0 3px 0 rgba(0,0,0,0.1);
+}
+.stat-label { font-size: 16px; font-weight: 700; opacity: 0.85; }
+
+/* ============ APP DOWNLOAD ============ */
+.app-section {
+  background: var(--off-white);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 80px 24px;
+}
+.app-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.app-text { flex: 1; }
+.app-title { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+.app-desc { font-size: 17px; line-height: 1.7; color: var(--text-light); font-weight: 600; margin-bottom: 28px; }
+.app-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.app-store-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #000;
+  color: #fff;
+  border-radius: 14px;
+  padding: 12px 20px;
+  text-decoration: none;
+  transition: transform 0.2s, opacity 0.2s;
+  cursor: pointer;
+  border: none;
+  font-family: 'Nunito', sans-serif;
+}
+.app-store-btn:hover { transform: scale(1.04); opacity: 0.9; }
+.app-store-icon { font-size: 24px; }
+.app-store-info { text-align: left; }
+.app-store-sub { font-size: 10px; font-weight: 700; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.5px; display: block; }
+.app-store-name { font-size: 16px; font-weight: 900; display: block; }
+
+/* Phone mockup */
+.phone-mockup {
+  flex-shrink: 0;
+  width: 220px;
+  height: 420px;
+  background: #1a1a1a;
+  border-radius: 40px;
+  border: 6px solid #333;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  animation: phoneTilt 4s ease-in-out infinite;
+}
+@keyframes phoneTilt {
+  0%,100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-10px); }
+}
+.phone-screen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #58CC02, #46A302);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 20px;
+}
+.phone-notch {
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 80px; height: 22px;
+  background: #1a1a1a;
+  border-radius: 0 0 14px 14px;
+  z-index: 2;
+}
+.phone-owl { font-size: 64px; margin-bottom: 12px; animation: owlBob 1.5s ease-in-out infinite; }
+@keyframes owlBob {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.phone-lesson-title { color: #fff; font-weight: 900; font-size: 16px; margin-bottom: 18px; text-align: center; }
+.phone-options { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.phone-opt {
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 13px;
+  color: #333;
+  border: 3px solid transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.phone-opt.selected { border-color: #fff; background: #fff; }
+.phone-opt.correct { border-color: var(--green); background: var(--green-light); }
+
+/* ============ QUOTE / TESTIMONIAL ============ */
+.testimonials {
+  padding: 80px 24px;
+  background: #fff;
+}
+.testimonials-inner { max-width: 1100px; margin: 0 auto; }
+.section-heading {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 50px;
+  line-height: 1.2;
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.review-card {
+  background: var(--off-white);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: pointer;
+}
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+.review-stars { font-size: 18px; margin-bottom: 12px; }
+.review-text { font-size: 15px; line-height: 1.65; font-weight: 600; color: var(--text); margin-bottom: 16px; }
+.review-author { display: flex; align-items: center; gap: 12px; }
+.review-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; border: 3px solid #fff;
+}
+.review-name { font-weight: 800; font-size: 14px; }
+.review-lang { font-size: 12px; color: var(--text-light); font-weight: 700; }
+
+/* ============ FINAL CTA ============ */
+.final-cta {
+  background: var(--navy);
+  padding: 100px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.final-cta::before {
+  content: '🧭';
+  position: absolute;
+  font-size: 300px;
+  opacity: 0.04;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.final-cta-inner { position: relative; max-width: 600px; margin: 0 auto; }
+.final-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: #fff; margin-bottom: 16px; line-height: 1.2; }
+.final-sub { font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 36px; }
+.final-btn {
+  padding: 18px 48px;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  box-shadow: 0 6px 0 var(--green-dark);
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: filter 0.15s, transform 0.1s;
+  animation: pulseCTA 2.5s ease-in-out infinite;
+}
+.final-btn:hover { filter: brightness(1.08); }
+.final-btn:active { box-shadow: none; transform: translateY(6px); }
+@keyframes pulseCTA {
+  0%,100% { box-shadow: 0 6px 0 var(--green-dark), 0 0 0 0 rgba(88,204,2,0); }
+  50% { box-shadow: 0 6px 0 var(--green-dark), 0 0 0 14px rgba(88,204,2,0); }
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--off-white);
+  border-top: 2px solid var(--border);
+  padding: 48px 24px;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.footer-brand { flex: 1; min-width: 200px; }
+.footer-logo-text { font-size: 28px; font-weight: 900; color: var(--green); text-transform: uppercase; }
+.footer-tagline { font-size: 14px; color: var(--text-light); font-weight: 600; margin-top: 6px; }
+
+.footer-col { min-width: 140px; }
+.footer-col h4 { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; color: var(--text-light); margin-bottom: 14px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { font-size: 14px; font-weight: 700; color: var(--text); text-decoration: none; transition: color 0.2s; }
+.footer-col a:hover { color: var(--green); }
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  padding-top: 24px;
+  border-top: 2px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-copyright { font-size: 13px; color: var(--text-light); font-weight: 600; }
+.footer-social { display: flex; gap: 12px; }
+.social-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+.social-btn:hover { border-color: var(--green); transform: scale(1.12); }
+
+/* ============ MODAL ============ */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: #fff;
+  border-radius: 28px;
+  padding: 40px;
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  transform: translateY(30px) scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+}
+.modal-overlay.open .modal { transform: none; }
+
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--off-white);
+  border: 2px solid var(--border);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: #eee; }
+
+.modal-owl { font-size: 64px; text-align: center; margin-bottom: 12px; animation: owlBob 1.5s ease-in-out infinite; }
+.modal-title { font-size: 24px; font-weight: 900; text-align: center; margin-bottom: 6px; }
+.modal-sub { font-size: 14px; text-align: center; color: var(--text-light); font-weight: 600; margin-bottom: 28px; }
+
+.modal-form { display: flex; flex-direction: column; gap: 14px; }
+.modal-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  font-size: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s;
+  color: var(--text);
+}
+.modal-input:focus { border-color: var(--blue); }
+.modal-submit {
+  padding: 16px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 900;
+  font-family: 'Nunito', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: var(--shadow) var(--green-dark);
+  transition: filter 0.15s, transform 0.1s;
+}
+.modal-submit:hover { filter: brightness(1.05); }
+.modal-submit:active { box-shadow: none; transform: translateY(4px); }
+
+.modal-divider {
+  display: flex; align-items: center; gap: 12px; color: var(--text-light);
+  font-size: 13px; font-weight: 700;
+}
+.modal-divider::before, .modal-divider::after {
+  content: ''; flex: 1; height: 2px; background: var(--border);
+}
+
+.social-login { display: flex; flex-direction: column; gap: 10px; }
+.social-login-btn {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 18px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #fff;
+  transition: background 0.2s, border-color 0.2s;
+}
+.social-login-btn:hover { background: var(--off-white); border-color: #aaa; }
+.social-login-btn span:first-child { font-size: 22px; }
+
+/* ============ SCROLL REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ============ PROGRESS BAR ============ */
+.reading-progress {
+  position: fixed;
+  top: 64px; left: 0;
+  height: 3px;
+  background: var(--green);
+  width: 0%;
+  z-index: 999;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(88,204,2,0.5);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 860px) {
+  .hero-inner { flex-direction: column; text-align: center; gap: 40px; }
+  .hero-ctas { margin: 0 auto; }
+  .hero-right { width: 260px; margin: 0 auto; }
+  .feature-row, .feature-row.reverse { flex-direction: column; gap: 40px; }
+  .feature-visual { width: 100%; }
+  .app-inner { flex-direction: column; align-items: center; text-align: center; }
+  .app-btns { justify-content: center; }
+  .phone-mockup { width: 180px; height: 340px; }
+}
+@media (max-width: 500px) {
+  .nav-btn { padding: 9px 14px; font-size: 12px; }
+  .navbar { gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- READING PROGRESS -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo" onclick="return false">
+    <svg class="nav-logo-img" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring dark navy -->
+      <circle cx="40" cy="40" r="38" fill="#1B3A6B"/>
+      <!-- Bronze/gold rim -->
+      <circle cx="40" cy="40" r="38" fill="none" stroke="#C8963E" stroke-width="4"/>
+      <!-- Inner white circle -->
+      <circle cx="40" cy="40" r="28" fill="white"/>
+      <!-- Inner navy circle -->
+      <circle cx="40" cy="40" r="22" fill="#1B3A6B" opacity="0.08"/>
+      <!-- Metro lines -->
+      <path d="M20 40 Q30 28 40 40 Q50 52 60 40" stroke="#9B59B6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M26 28 Q38 36 40 40 Q42 44 54 52" stroke="#1ABC9C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M26 52 Q33 44 40 40 Q47 36 56 28" stroke="#C0392B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M40 20 L40 60" stroke="#C8963E" stroke-width="2" stroke-linecap="round"/>
+      <path d="M20 40 L60 40" stroke="#C8963E" stroke-width="2" stroke-linecap="round"/>
+      <!-- Compass needle -->
+      <polygon points="40,18 37,40 40,38 43,40" fill="#1B3A6B"/>
+      <polygon points="40,62 37,40 40,42 43,40" fill="#C8963E"/>
+      <!-- Center dot -->
+      <circle cx="40" cy="40" r="3.5" fill="#1B3A6B"/>
+    </svg>
+    <span class="nav-logo-text">Study Station</span>
+  </a>
+  <button class="nav-btn btn-outline" onclick="openModal('login')">Đăng nhập</button>
+  <button class="nav-btn btn-green" onclick="openModal('signup')">Bắt đầu</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1 class="hero-title">
+        Nền tảng học tập<br>
+        <span>toàn diện</span> – thú vị<br>và hiệu quả nhất
+      </h1>
+      <div class="hero-ctas">
+        <button class="hero-cta-main btn-get-started" onclick="openModal('signup')">
+          Bắt đầu miễn phí
+        </button>
+        <button class="hero-cta-main btn-i-already-have" onclick="openModal('login')">
+          Tôi đã có tài khoản
+        </button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <svg class="duo-owl" viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Body -->
+        <ellipse cx="180" cy="260" rx="120" ry="115" fill="#58CC02"/>
+        <!-- Head -->
+        <ellipse cx="180" cy="160" rx="110" ry="100" fill="#58CC02"/>
+        <!-- Belly -->
+        <ellipse cx="180" cy="270" rx="75" ry="80" fill="#ABEA68"/>
+        <!-- Eyes bg -->
+        <circle cx="142" cy="148" r="42" fill="white"/>
+        <circle cx="218" cy="148" r="42" fill="white"/>
+        <!-- Eye rims -->
+        <circle cx="142" cy="148" r="34" fill="white" stroke="#46A302" stroke-width="4"/>
+        <circle cx="218" cy="148" r="34" fill="white" stroke="#46A302" stroke-width="4"/>
+        <!-- Pupils -->
+        <circle cx="142" cy="148" r="22" fill="#1C1C1C"/>
+        <circle cx="218" cy="148" r="22" fill="#1C1C1C"/>
+        <!-- Glints -->
+        <circle cx="152" cy="138" r="9" fill="white"/>
+        <circle cx="228" cy="138" r="9" fill="white"/>
+        <circle cx="135" cy="154" r="4" fill="white"/>
+        <circle cx="211" cy="154" r="4" fill="white"/>
+        <!-- Beak -->
+        <ellipse cx="180" cy="188" rx="30" ry="18" fill="#FFD900"/>
+        <ellipse cx="180" cy="193" rx="24" ry="12" fill="#FF9600"/>
+        <!-- Brow ridge -->
+        <path d="M108 120 Q142 100 170 112" stroke="#46A302" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <path d="M252 120 Q218 100 190 112" stroke="#46A302" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <!-- Wings -->
+        <ellipse cx="68" cy="250" rx="46" ry="90" fill="#46A302" transform="rotate(-18 68 250)"/>
+        <ellipse cx="292" cy="250" rx="46" ry="90" fill="#46A302" transform="rotate(18 292 250)"/>
+        <!-- Wing highlights -->
+        <ellipse cx="76" cy="255" rx="22" ry="55" fill="#58CC02" transform="rotate(-18 76 255)"/>
+        <ellipse cx="284" cy="255" rx="22" ry="55" fill="#58CC02" transform="rotate(18 284 255)"/>
+        <!-- Feet -->
+        <ellipse cx="148" cy="362" rx="36" ry="18" fill="#FFD900" transform="rotate(-8 148 362)"/>
+        <ellipse cx="212" cy="362" rx="36" ry="18" fill="#FFD900" transform="rotate(8 212 362)"/>
+        <!-- Toes left -->
+        <ellipse cx="120" cy="370" rx="14" ry="10" fill="#FFD900" transform="rotate(-20 120 370)"/>
+        <ellipse cx="148" cy="376" rx="14" ry="10" fill="#FFD900"/>
+        <ellipse cx="174" cy="368" rx="14" ry="10" fill="#FFD900" transform="rotate(20 174 368)"/>
+        <!-- Toes right -->
+        <ellipse cx="186" cy="368" rx="14" ry="10" fill="#FFD900" transform="rotate(-20 186 368)"/>
+        <ellipse cx="212" cy="376" rx="14" ry="10" fill="#FFD900"/>
+        <ellipse cx="238" cy="370" rx="14" ry="10" fill="#FFD900" transform="rotate(20 238 370)"/>
+        <!-- Ear tufts -->
+        <ellipse cx="108" cy="74" rx="20" ry="30" fill="#46A302" transform="rotate(-18 108 74)"/>
+        <ellipse cx="252" cy="74" rx="20" ry="30" fill="#46A302" transform="rotate(18 252 74)"/>
+        <!-- Chest patch -->
+        <ellipse cx="180" cy="220" rx="50" ry="30" fill="#ABEA68" opacity="0.6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGE STRIP -->
+<div class="lang-strip">
+  <div class="lang-track" id="langTrack">
+    <!-- duplicated for infinite scroll -->
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+
+  <!-- Feature 1: Streaks -->
+  <div class="feature-row reveal">
+    <div class="feature-text">
+      <div class="feature-tag">Học đều đặn</div>
+      <h2 class="feature-title">Duy trì chuỗi ngày học liên tiếp</h2>
+      <p class="feature-desc">Tạo thói quen học tập với hệ thống chuỗi ngày. Học mỗi ngày để giữ ngọn lửa học tập luôn cháy sáng!</p>
+    </div>
+    <div class="feature-visual reveal reveal-delay-1">
+      <div class="streak-card">
+        <div class="streak-header">
+          <div class="streak-fire">🔥</div>
+          <div class="streak-info">
+            <h3>47 ngày</h3>
+            <p>Chuỗi ngày học của bạn</p>
+          </div>
+        </div>
+        <div class="streak-days" id="streakDays">
+          <div class="streak-day done"><div class="streak-day-icon">🔥</div><div class="streak-day-label">T2</div></div>
+          <div class="streak-day done"><div class="streak-day-icon">🔥</div><div class="streak-day-label">T3</div></div>
+          <div class="streak-day done"><div class="streak-day-icon">🔥</div><div class="streak-day-label">T4</div></div>
+          <div class="streak-day done"><div class="streak-day-icon">🔥</div><div class="streak-day-label">T5</div></div>
+          <div class="streak-day done"><div class="streak-day-icon">🔥</div><div class="streak-day-label">T6</div></div>
+          <div class="streak-day"><div class="streak-day-icon">⬡</div><div class="streak-day-label">T7</div></div>
+          <div class="streak-day"><div class="streak-day-icon">⬡</div><div class="streak-day-label">CN</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border:none;border-top:2px solid var(--border);margin:0">
+
+  <!-- Feature 2: Hearts -->
+  <div class="feature-row reverse reveal">
+    <div class="feature-text">
+      <div class="feature-tag">Luôn có động lực</div>
+      <h2 class="feature-title">Học tập vui như chơi game</h2>
+      <p class="feature-desc">Trái tim, điểm XP, huy hiệu và bảng xếp hạng giúp bạn luôn có động lực. Học ngoại ngữ chưa bao giờ thú vị đến thế!</p>
+    </div>
+    <div class="feature-visual reveal reveal-delay-1">
+      <div class="lives-card">
+        <div class="lives-title">❤️ Mạng sống của bạn</div>
+        <div class="lives-sub">Đừng để mất hết mạng nhé!</div>
+        <div class="hearts-row">
+          <span class="heart">❤️</span>
+          <span class="heart">❤️</span>
+          <span class="heart">❤️</span>
+          <span class="heart empty">🖤</span>
+          <span class="heart empty">🖤</span>
+        </div>
+        <div class="lives-progress">
+          <div class="lives-fill"></div>
+        </div>
+        <p style="font-size:12px;color:var(--text-light);font-weight:700;margin-top:10px;text-align:center">Tiếp tục học để hồi phục mạng →</p>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border:none;border-top:2px solid var(--border);margin:0">
+
+  <!-- Feature 3: Leaderboard -->
+  <div class="feature-row reveal">
+    <div class="feature-text">
+      <div class="feature-tag">Cạnh tranh lành mạnh</div>
+      <h2 class="feature-title">Tranh tài cùng bạn bè trên bảng xếp hạng</h2>
+      <p class="feature-desc">Mỗi tuần thi đua với hàng triệu học viên trên toàn thế giới. Leo hạng lên Liga Kim Cương!</p>
+    </div>
+    <div class="feature-visual reveal reveal-delay-1">
+      <div class="xp-card">
+        <div class="xp-header">
+          <div class="xp-trophy">🏆</div>
+          <div class="xp-info">
+            <h3>Liga Vàng</h3>
+            <p>Top 3 sẽ thăng hạng!</p>
+          </div>
+        </div>
+        <div class="xp-leaderboard">
+          <div class="xp-row">
+            <div class="xp-rank">🥇</div>
+            <div class="xp-avatar" style="background:#FFD700">🐱</div>
+            <div class="xp-name">MeoMeo_VN</div>
+            <div class="xp-score">1,842 XP</div>
+          </div>
+          <div class="xp-row">
+            <div class="xp-rank">🥈</div>
+            <div class="xp-avatar" style="background:#C0C0C0">🐶</div>
+            <div class="xp-name">HocTiengAnh</div>
+            <div class="xp-score">1,520 XP</div>
+          </div>
+          <div class="xp-row you">
+            <div class="xp-rank">🥉</div>
+            <div class="xp-avatar" style="background:#CD7F32">🦊</div>
+            <div class="xp-name">Bạn 👈</div>
+            <div class="xp-score">1,340 XP</div>
+          </div>
+          <div class="xp-row">
+            <div class="xp-rank" style="color:var(--text-light);font-size:14px">4</div>
+            <div class="xp-avatar" style="background:#e8f5e9">🐼</div>
+            <div class="xp-name">TieuHocTiengNhat</div>
+            <div class="xp-score">1,210 XP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- STATS -->
+<section class="stats-section reveal">
+  <div class="stats-inner">
+    <h2 class="stats-title">Hàng triệu học viên đã tin tưởng Study Station</h2>
+    <div class="stats-grid">
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number" data-target="500">0</span>
+        <span class="stat-label">triệu người học</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number" data-target="40">0</span>
+        <span class="stat-label">ngôn ngữ có sẵn</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-number" data-target="97">0</span>
+        <span class="stat-label">quốc gia sử dụng</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="app-section">
+  <div class="app-inner reveal">
+    <div class="app-text">
+      <h2 class="app-title">Học mọi lúc, mọi nơi</h2>
+      <p class="app-desc">Tải ứng dụng Study Station và học mọi lúc mọi nơi. Chỉ cần 5 phút mỗi ngày!</p>
+      <div class="app-btns">
+        <button class="app-store-btn" onclick="alert('Mở App Store...')">
+          <span class="app-store-icon">🍎</span>
+          <div class="app-store-info">
+            <span class="app-store-sub">Tải về trên</span>
+            <span class="app-store-name">App Store</span>
+          </div>
+        </button>
+        <button class="app-store-btn" onclick="alert('Mở Google Play...')">
+          <span class="app-store-icon">▶</span>
+          <div class="app-store-info">
+            <span class="app-store-sub">Tải về trên</span>
+            <span class="app-store-name">Google Play</span>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="phone-mockup reveal reveal-delay-1">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-owl">🦉</div>
+        <div class="phone-lesson-title">Dịch câu này sang tiếng Anh</div>
+        <div style="background:rgba(255,255,255,0.15);border-radius:14px;padding:12px 14px;color:#fff;font-weight:900;font-size:15px;margin-bottom:14px;width:100%;text-align:center">"Tôi thích học ngoại ngữ"</div>
+        <div class="phone-options" id="phoneOptions">
+          <div class="phone-opt" onclick="selectOpt(this, false)">I likes learning languages</div>
+          <div class="phone-opt selected" onclick="selectOpt(this, true)">I like learning languages</div>
+          <div class="phone-opt" onclick="selectOpt(this, false)">I liked to learn language</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <h2 class="section-heading reveal">Học viên nói gì về Study Station?</h2>
+    <div class="cards-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Tôi đã học tiếng Nhật được 8 tháng với Duolingo. Bây giờ tôi có thể xem phim anime mà không cần phụ đề!"</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#ffd700">🌸</div>
+          <div>
+            <div class="review-name">Linh Nguyễn</div>
+            <div class="review-lang">Học tiếng Nhật · 8 tháng</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Mỗi sáng tôi dành 10 phút học tiếng Anh trên Duolingo. Sau 1 năm, tôi đã tự tin phỏng vấn bằng tiếng Anh!"</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#c8e6c9">💪</div>
+          <div>
+            <div class="review-name">Minh Trần</div>
+            <div class="review-lang">Học tiếng Anh · 1 năm</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">⭐⭐⭐⭐⭐</div>
+        <p class="review-text">"Hệ thống gamification cực kỳ thú vị! Tôi cứ muốn học thêm để giữ chuỗi ngày và leo bảng xếp hạng."</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:#e1bee7">🎮</div>
+          <div>
+            <div class="review-name">Thu Hương</div>
+            <div class="review-lang">Học tiếng Pháp · 6 tháng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <h2 class="final-title reveal">Bắt đầu hành trình học ngoại ngữ của bạn ngay hôm nay!</h2>
+    <p class="final-sub reveal reveal-delay-1">The Knowledge Array – Miễn phí. Mãi mãi.</p>
+    <button class="final-btn reveal reveal-delay-2" onclick="openModal('signup')">Bắt đầu ngay</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-text">Study Station</div>
+      <p class="footer-tagline">Nền tảng học tập toàn diện – The Knowledge Array</p>
+    </div>
+    <div class="footer-col">
+      <h4>Học</h4>
+      <ul>
+        <li><a href="#" onclick="return false">Tiếng Anh</a></li>
+        <li><a href="#" onclick="return false">Tiếng Nhật</a></li>
+        <li><a href="#" onclick="return false">Tiếng Hàn</a></li>
+        <li><a href="#" onclick="return false">Tiếng Pháp</a></li>
+        <li><a href="#" onclick="return false">Tiếng Trung</a></li>
+        <li><a href="#" onclick="return false">Tiếng Tây Ban Nha</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Study Station</h4>
+      <ul>
+        <li><a href="#" onclick="return false">Về chúng tôi</a></li>
+        <li><a href="#" onclick="return false">Blog</a></li>
+        <li><a href="#" onclick="return false">Nghề nghiệp</a></li>
+        <li><a href="#" onclick="return false">Báo chí</a></li>
+        <li><a href="#" onclick="return false">Nhà đầu tư</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ trợ</h4>
+      <ul>
+        <li><a href="#" onclick="return false">Trung tâm trợ giúp</a></li>
+        <li><a href="#" onclick="return false">Điều khoản</a></li>
+        <li><a href="#" onclick="return false">Quyền riêng tư</a></li>
+        <li><a href="#" onclick="return false">Cookie</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">© 2024 Study Station – The Knowledge Array</p>
+    <div class="footer-social">
+      <a class="social-btn" href="#" onclick="return false" title="Facebook">📘</a>
+      <a class="social-btn" href="#" onclick="return false" title="Twitter">🐦</a>
+      <a class="social-btn" href="#" onclick="return false" title="Instagram">📷</a>
+      <a class="social-btn" href="#" onclick="return false" title="YouTube">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeOnOverlay(event,'loginModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-owl">🧭</div>
+    <h2 class="modal-title">Chào mừng trở lại!</h2>
+    <p class="modal-sub">Đăng nhập để tiếp tục học tại Study Station</p>
+    <div class="modal-form">
+      <input class="modal-input" type="email" placeholder="Email hoặc tên người dùng" id="loginEmail">
+      <input class="modal-input" type="password" placeholder="Mật khẩu" id="loginPass">
+      <div id="loginError" style="display:none;color:#FF4B4B;font-size:13px;font-weight:700;text-align:center;background:#fff0f0;padding:10px;border-radius:10px;border:1.5px solid #ffdddd"></div>
+      <button class="modal-submit" onclick="handleLogin()">Đăng nhập</button>
+      <div style="background:#f0f7ff;border:1.5px solid #b3d9ff;border-radius:12px;padding:12px 14px;font-size:12px;font-weight:700;color:#1B3A6B;line-height:1.8">
+        💡 <strong>Tài khoản mẫu:</strong><br>
+        📧 demo@studystation.vn / 123456<br>
+        📧 admin@studystation.vn / admin123<br>
+        📧 an@studystation.vn / an123456
+      </div>
+      <div class="modal-divider">HOẶC</div>
+      <div class="social-login">
+        <button class="social-login-btn" onclick="socialLogin('Google')">
+          <span>🔵</span> <span>Tiếp tục bằng Google</span>
+        </button>
+        <button class="social-login-btn" onclick="socialLogin('Facebook')">
+          <span>📘</span> <span>Tiếp tục bằng Facebook</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-overlay" id="signupModal" onclick="closeOnOverlay(event,'signupModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    <div class="modal-owl">🧭</div>
+    <h2 class="modal-title">Tạo tài khoản miễn phí</h2>
+    <p class="modal-sub">Gia nhập cộng đồng học tập Study Station</p>
+    <div class="modal-form">
+      <input class="modal-input" type="text" placeholder="Tên người dùng" id="signupName">
+      <input class="modal-input" type="email" placeholder="Email" id="signupEmail">
+      <input class="modal-input" type="password" placeholder="Mật khẩu" id="signupPass">
+      <div id="signupError" style="display:none;color:#FF4B4B;font-size:13px;font-weight:700;text-align:center;background:#fff0f0;padding:10px;border-radius:10px;border:1.5px solid #ffdddd"></div>
+      <button class="modal-submit" onclick="handleSignup()">Tạo tài khoản</button>
+      <div class="modal-divider">HOẶC</div>
+      <div class="social-login">
+        <button class="social-login-btn" onclick="socialLogin('Google')">
+          <span>🔵</span> <span>Tiếp tục bằng Google</span>
+        </button>
+        <button class="social-login-btn" onclick="socialLogin('Facebook')">
+          <span>📘</span> <span>Tiếp tục bằng Facebook</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ LANGUAGE STRIP ============
+const langs = [
+  { flag: '🇬🇧', name: 'Tiếng Anh' },
+  { flag: '🇯🇵', name: 'Tiếng Nhật' },
+  { flag: '🇰🇷', name: 'Tiếng Hàn' },
+  { flag: '🇫🇷', name: 'Tiếng Pháp' },
+  { flag: '🇪🇸', name: 'Tiếng Tây Ban Nha' },
+  { flag: '🇩🇪', name: 'Tiếng Đức' },
+  { flag: '🇨🇳', name: 'Tiếng Trung' },
+  { flag: '🇮🇹', name: 'Tiếng Ý' },
+  { flag: '🇵🇹', name: 'Tiếng Bồ Đào Nha' },
+  { flag: '🇷🇺', name: 'Tiếng Nga' },
+  { flag: '🇸🇦', name: 'Tiếng Ả Rập' },
+  { flag: '🇮🇩', name: 'Tiếng Indonesia' },
+  { flag: '🇹🇭', name: 'Tiếng Thái' },
+  { flag: '🇳🇱', name: 'Tiếng Hà Lan' },
+  { flag: '🇸🇪', name: 'Tiếng Thụy Điển' },
+];
+
+const track = document.getElementById('langTrack');
+const doubled = [...langs, ...langs];
+doubled.forEach(l => {
+  const pill = document.createElement('div');
+  pill.className = 'lang-pill';
+  pill.innerHTML = `<span class="lang-flag">${l.flag}</span><span>${l.name}</span>`;
+  pill.onclick = () => openModal('signup');
+  track.appendChild(pill);
+});
+
+// ============ MODALS ============
+function openModal(type) {
+  closeModal('loginModal');
+  closeModal('signupModal');
+  const id = type === 'login' ? 'loginModal' : 'signupModal';
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnOverlay(e, id) {
+  if (e.target.classList.contains('modal-overlay')) closeModal(id);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal('loginModal');
+    closeModal('signupModal');
+  }
+});
+
+// ============ AUTH SYSTEM ============
+// Preset accounts (username/email + password)
+const PRESET_ACCOUNTS = [
+  { name: 'Học Viên Demo', email: 'demo@studystation.vn', username: 'demo', password: '123456', level: 'Trung cấp', xp: 1340, streak: 47, avatar: '🦊', courses: ['Tiếng Anh', 'Tiếng Nhật'] },
+  { name: 'Admin', email: 'admin@studystation.vn', username: 'admin', password: 'admin123', level: 'Nâng cao', xp: 5000, streak: 120, avatar: '🎓', courses: ['Tiếng Anh', 'Tiếng Pháp', 'Tiếng Đức'] },
+  { name: 'Nguyễn Văn An', email: 'an@studystation.vn', username: 'nguyen.an', password: 'an123456', level: 'Cơ bản', xp: 420, streak: 7, avatar: '📚', courses: ['Tiếng Anh'] },
+];
+
+let currentUser = null;
+
+function findAccount(emailOrUser, password) {
+  return PRESET_ACCOUNTS.find(a =>
+    (a.email === emailOrUser || a.username === emailOrUser) && a.password === password
+  );
+}
+
+function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  if (!email) { shake('loginEmail'); return; }
+  if (!pass) { shake('loginPass'); return; }
+  
+  const account = findAccount(email, pass);
+  if (!account) {
+    shake('loginEmail'); shake('loginPass');
+    const errEl = document.getElementById('loginError');
+    errEl.textContent = '❌ Email/tên đăng nhập hoặc mật khẩu không đúng';
+    errEl.style.display = 'block';
+    return;
+  }
+  document.getElementById('loginError').style.display = 'none';
+  currentUser = account;
+  closeModal('loginModal');
+  showDashboard(account);
+}
+
+function handleSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const pass = document.getElementById('signupPass').value;
+  if (!name) { shake('signupName'); return; }
+  if (!email) { shake('signupEmail'); return; }
+  if (!pass || pass.length < 6) { shake('signupPass');
+    const e = document.getElementById('signupError');
+    e.textContent = '❌ Mật khẩu tối thiểu 6 ký tự';
+    e.style.display = 'block';
+    return;
+  }
+  // Add new account to session
+  const newAcc = { name, email, username: email.split('@')[0], password: pass, level: 'Cơ bản', xp: 0, streak: 0, avatar: '🌱', courses: [] };
+  PRESET_ACCOUNTS.push(newAcc);
+  currentUser = newAcc;
+  closeModal('signupModal');
+  showDashboard(newAcc);
+}
+
+function socialLogin(provider) {
+  // Use demo account for social login demo
+  currentUser = PRESET_ACCOUNTS[0];
+  closeModal('loginModal');
+  closeModal('signupModal');
+  showDashboard(currentUser);
+}
+
+function showDashboard(user) {
+  document.getElementById('dashboardOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('dash-name').textContent = user.name;
+  document.getElementById('dash-level').textContent = user.level;
+  document.getElementById('dash-xp').textContent = user.xp.toLocaleString() + ' XP';
+  document.getElementById('dash-streak').textContent = user.streak + ' ngày 🔥';
+  document.getElementById('dash-avatar').textContent = user.avatar;
+  document.getElementById('dash-email').textContent = user.email;
+  const courseList = document.getElementById('dash-courses');
+  if (user.courses.length === 0) {
+    courseList.innerHTML = '<p style="color:var(--text-light);font-size:14px;font-weight:600">Chưa đăng ký khóa học nào. Hãy chọn một ngôn ngữ để bắt đầu!</p>';
+  } else {
+    courseList.innerHTML = user.courses.map(c => `
+      <div class="dash-course-item">
+        <span>${getCourseFlag(c)}</span>
+        <span style="flex:1;font-weight:700">${c}</span>
+        <button class="dash-continue-btn" onclick="showSuccess('Đang vào bài học ${c}... 📖')">Tiếp tục →</button>
+      </div>
+    `).join('');
+  }
+  // Update navbar
+  updateNavbar(user);
+}
+
+function getCourseFlag(name) {
+  const flags = { 'Tiếng Anh':'🇬🇧','Tiếng Nhật':'🇯🇵','Tiếng Pháp':'🇫🇷','Tiếng Đức':'🇩🇪','Tiếng Hàn':'🇰🇷','Tiếng Trung':'🇨🇳' };
+  return flags[name] || '📖';
+}
+
+function updateNavbar(user) {
+  const navbar = document.getElementById('navbar');
+  const loginBtn = navbar.querySelector('.btn-outline');
+  const startBtn = navbar.querySelector('.btn-green');
+  if (loginBtn) loginBtn.style.display = 'none';
+  if (startBtn) {
+    startBtn.textContent = user.avatar + ' ' + user.name.split(' ').pop();
+    startBtn.onclick = () => showDashboard(user);
+  }
+}
+
+function closeDashboard() {
+  document.getElementById('dashboardOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('dashboardOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // Restore navbar
+  const navbar = document.getElementById('navbar');
+  const loginBtn = navbar.querySelector('.btn-outline');
+  const startBtn = navbar.querySelector('.btn-green');
+  if (loginBtn) loginBtn.style.display = '';
+  if (startBtn) { startBtn.textContent = 'Bắt đầu'; startBtn.onclick = () => openModal('signup'); }
+  showSuccess('Đã đăng xuất. Hẹn gặp lại! 👋');
+}
+
+function shake(id) {
+  const el = document.getElementById(id);
+  el.style.animation = 'shake 0.4s ease';
+  el.style.borderColor = '#FF4B4B';
+  setTimeout(() => { el.style.animation = ''; el.style.borderColor = ''; }, 500);
+}
+
+const shakeKf = `@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}`;
+const styleEl = document.createElement('style');
+styleEl.textContent = shakeKf;
+document.head.appendChild(styleEl);
+
+function showSuccess(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = `
+    position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#58CC02; color:white; padding:14px 28px; border-radius:100px;
+    font-family:'Nunito',sans-serif; font-weight:800; font-size:15px;
+    z-index:9999; box-shadow:0 8px 24px rgba(88,204,2,0.4);
+    opacity:0; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    white-space:nowrap;
+  `;
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  requestAnimationFrame(() => {
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+  });
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(20px)';
+    setTimeout(() => toast.remove(), 350);
+  }, 3000);
+}
+
+// ============ PHONE QUIZ ============
+function selectOpt(el, isCorrect) {
+  document.querySelectorAll('.phone-opt').forEach(o => {
+    o.classList.remove('selected', 'correct');
+    o.style.opacity = '0.5';
+  });
+  el.style.opacity = '1';
+  el.classList.add(isCorrect ? 'correct' : 'selected');
+  if (isCorrect) {
+    setTimeout(() => {
+      document.querySelectorAll('.phone-opt').forEach(o => o.style.opacity = '1');
+    }, 1200);
+  }
+}
+
+// ============ SCROLL REVEAL ============
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Counter animation
+      const nums = e.target.querySelectorAll('[data-target]');
+      nums.forEach(animateCounter);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ============ COUNTER ANIMATION ============
+function animateCounter(el) {
+  if (el.dataset.animated) return;
+  el.dataset.animated = '1';
+  const target = +el.dataset.target;
+  const duration = 1800;
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target) + '+';
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ============ READING PROGRESS ============
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.body.scrollHeight - window.innerHeight;
+  document.getElementById('readingProgress').style.width = (scrolled / total * 100) + '%';
+});
+
+// ============ NAVBAR SHADOW ON SCROLL ============
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 10) {
+    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+
+<!-- DASHBOARD OVERLAY -->
+<div class="modal-overlay" id="dashboardOverlay">
+  <div class="modal" style="max-width:540px;padding:0;overflow:hidden;border-radius:28px">
+    <!-- Header -->
+    <div style="background:linear-gradient(135deg,#1B3A6B,#2c5282);padding:28px 32px 24px;position:relative">
+      <button class="modal-close" onclick="closeDashboard()" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.2);color:white">✕</button>
+      <div style="display:flex;align-items:center;gap:18px">
+        <div id="dash-avatar" style="font-size:52px;width:72px;height:72px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,0.3)">🦊</div>
+        <div>
+          <div id="dash-name" style="font-size:22px;font-weight:900;color:white">Học Viên</div>
+          <div id="dash-email" style="font-size:13px;color:rgba(255,255,255,0.7);font-weight:600;margin-top:2px"></div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <span style="background:rgba(255,255,255,0.15);color:white;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:800" id="dash-level">Cơ bản</span>
+            <span style="background:#C8963E;color:white;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:800" id="dash-xp">0 XP</span>
+            <span style="background:#FF6B35;color:white;padding:4px 12px;border-radius:100px;font-size:12px;font-weight:800" id="dash-streak">0 ngày 🔥</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Body -->
+    <div style="padding:28px 32px">
+      <!-- Study Station badge -->
+      <div style="background:linear-gradient(135deg,#f0f4ff,#e8f0fe);border:2px solid #c5d5f5;border-radius:16px;padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:14px">
+        <span style="font-size:32px">🧭</span>
+        <div>
+          <div style="font-weight:900;font-size:15px;color:#1B3A6B">Study Station</div>
+          <div style="font-size:12px;color:#5a7ab5;font-weight:600">The Knowledge Array – Nền tảng học tập toàn diện</div>
+        </div>
+      </div>
+      <!-- Courses -->
+      <h3 style="font-size:15px;font-weight:900;color:#3c3c3c;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px">📖 Khóa học của bạn</h3>
+      <div id="dash-courses" style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px"></div>
+      <!-- Quick stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:22px">
+        <div style="background:#f7f7f7;border:2px solid #eee;border-radius:14px;padding:14px;text-align:center">
+          <div style="font-size:24px;margin-bottom:4px">📅</div>
+          <div style="font-size:11px;color:#777;font-weight:700">Hôm nay</div>
+          <div style="font-size:16px;font-weight:900;color:#1B3A6B">0 phút</div>
+        </div>
+        <div style="background:#f7f7f7;border:2px solid #eee;border-radius:14px;padding:14px;text-align:center">
+          <div style="font-size:24px;margin-bottom:4px">🏆</div>
+          <div style="font-size:11px;color:#777;font-weight:700">Hạng tuần</div>
+          <div style="font-size:16px;font-weight:900;color:#1B3A6B">#3</div>
+        </div>
+        <div style="background:#f7f7f7;border:2px solid #eee;border-radius:14px;padding:14px;text-align:center">
+          <div style="font-size:24px;margin-bottom:4px">⭐</div>
+          <div style="font-size:11px;color:#777;font-weight:700">Huy hiệu</div>
+          <div style="font-size:16px;font-weight:900;color:#1B3A6B">12</div>
+        </div>
+      </div>
+      <!-- Action buttons -->
+      <div style="display:flex;gap:12px">
+        <button onclick="showSuccess('Đang vào trang học... 📚')" style="flex:1;padding:14px;background:#1B3A6B;color:white;border:none;border-radius:14px;font-family:Nunito,sans-serif;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 0 #0d2244;transition:all 0.1s;text-transform:uppercase">🎯 Học ngay</button>
+        <button onclick="logout()" style="flex:1;padding:14px;background:#fff;color:#FF4B4B;border:2px solid #FF4B4B;border-radius:14px;font-family:Nunito,sans-serif;font-weight:900;font-size:14px;cursor:pointer;transition:all 0.1s;text-transform:uppercase">↩ Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.dash-course-item {
+  display:flex;align-items:center;gap:12px;
+  background:#f7f9ff;border:2px solid #dde8ff;border-radius:14px;padding:12px 16px;
+  font-size:15px;
+}
+.dash-continue-btn {
+  background:#1B3A6B;color:white;border:none;border-radius:10px;
+  padding:7px 14px;font-family:Nunito,sans-serif;font-weight:800;font-size:12px;
+  cursor:pointer;white-space:nowrap;transition:filter 0.15s;
+}
+.dash-continue-btn:hover { filter:brightness(1.2); }
+</style>
+
+</body>
+</html>
